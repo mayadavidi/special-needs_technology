@@ -1,0 +1,331 @@
+<!doctype html>
+<!-- מסמך HTML ראשי של האתר. lang="he" + dir="rtl" = עברית וכיוון ימין-לשמאל -->
+<html lang="he" dir="rtl">
+
+<head>
+  <!-- קידוד UTF-8 כדי לתמוך בעברית -->
+  <meta charset="utf-8">
+
+  <!-- רספונסיביות במובייל: גורם לעיצוב להסתגל לגודל מסך -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- כותרת הטאב בדפדפן -->
+  <title>בינה מלאכותית ונגישות</title>
+
+  <!-- Favicon: האייקון שמופיע בטאב/ליד הכתובת -->
+  <link rel="icon" type="image/png" href="assets/wheelchair_LOGO.png">
+
+  <!-- Bootstrap RTL: ספריית עיצוב רספונסיבית מותאמת לעברית -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.rtl.min.css" crossorigin="anonymous">
+
+  <!-- פונט Rubik מ-Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS מותאם אישית של הפרויקט -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR (תפריט ניווט עליון)
+     ========================= -->
+<nav class="navbar navbar-expand-lg bg-white py-3">
+  <div class="container">
+    <!-- מעטפת שמיישרת את התוכן ברוחב מלא: כותרת משמאל + תפריט/המבורגר מצד שני -->
+    <div class="d-flex align-items-center w-100 justify-content-between">
+
+      <!-- אזור כותרת + תת-כותרת (שם האתר) -->
+      <div class="d-flex align-items-center me-4">
+        <div class="navbar-title-subtitle">
+          <h1 class="h4 mb-0">בינה מלאכותית ונגישות</h1>
+          <p class="mb-0 text-muted small">כלים חכמים המסייעים לאנשים עם צרכים מיוחדים</p>
+        </div>
+      </div>
+
+      <!-- אזור התפריט: הכפתור המבורגר + הקישורים (collapse) -->
+      <!-- style="direction: ltr;" לפעמים עוזר לסידור תקין של ההמבורגר/אייקונים -->
+      <div class="d-flex align-items-center gap-4 flex-grow-1" style="direction: ltr;">
+        <!-- כפתור hamburger במובייל/מסכים קטנים:
+             - data-bs-toggle="collapse" אומר לבוטסטרפ לפתוח/לסגור
+             - data-bs-target="#mainNavbar" מצביע על האזור שנסגר/נפתח -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false" aria-label="תפריט ניווט">
+            <span class="navbar-toggler-icon">
+              <!-- אייקון "3 קווים" -->
+              <span class="hamburger-icon"><span></span><span></span><span></span></span>
+              <!-- אייקון סגירה X (כשפותחים) -->
+              <span class="close-icon">✕</span>
+            </span>
+        </button>
+
+        <!-- עטיפה לתפריט עצמו -->
+        <div class="navbar-nav-wrapper position-relative">
+          <!-- collapse navbar-collapse = אזור שנפתח/נסגר במובייל -->
+          <div class="collapse navbar-collapse" id="mainNavbar" style="direction: rtl;">
+            <!-- רשימת ניווט -->
+            <ul class="navbar-nav mb-2 mb-lg-0 gap-lg-3" style="align-items: flex-start;">
+              <!-- קישור לקטע הכרטיסיות -->
+              <li class="nav-item"><a class="nav-link" href="#services">כרטיסיות</a></li>
+
+              <!-- קישור לפתיחת טופס יצירת קשר (באמצעות JS על #navContactLink) -->
+              <li class="nav-item"><a class="nav-link" href="#" id="navContactLink">יצירת קשר</a></li>
+
+              <!-- קישור שפותח מודאל אודות -->
+              <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#aboutModal">אודות</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- =========================
+       SEARCH (חיפוש כרטיסיות)
+       ========================= -->
+  <section class="py-4 search-section">
+    <div class="container">
+      <!-- input-group = בוטסטרפ: שדה + כפתור צמודים -->
+      <div class="input-group">
+        <!-- שדה חיפוש (JS קורא ממנו את הערך ומסנן כרטיסיות לפי data-title) -->
+        <input type="text" id="searchInput" class="form-control"
+               placeholder="חיפוש כרטיסיה לפי שם:"
+               aria-label="חיפוש כרטיסיה">
+        <!-- כפתור חיפוש (JS מאזין ל-click) -->
+        <button type="button" id="searchButton" class="btn btn-brand" aria-label="חיפוש">חיפוש</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       CARDS (7 כרטיסיות תוכן)
+       כל כרטיסיה היא יחידת תוכן:
+       - תמונה
+       - כותרת
+       - תיאור קצר
+       data-title משמש למנגנון החיפוש
+       ========================= -->
+  <section id="services" class="py-5">
+    <div class="container">
+      <!-- row g-4 = ריו של Bootstrap עם רווח בין כרטיסים -->
+      <div class="row g-4" id="cardsContainer">
+
+        <!-- 1 -->
+        <div class="col-12 col-md-6 col-lg-4 service-card" data-title="משקפיים חכמים">
+          <div class="card">
+            <!-- src מצביע לקובץ תמונה בתיקיית assets -->
+            <img src="assets/card1.png" alt="משקפיים חכמים עם בינה מלאכותית" class="card-img-top">
+            <div class="card-body">
+              <h3 class="h5 card-title">משקפיים חכמים עם AI</h3>
+              <p class="card-text">
+                משקפיים המסייעים בלמידה ובשגרה: זיהוי טקסטים ושלטים, הקראה בקול,
+                והכוונה בסביבה — עזר משמעותי ללומדים עם לקות ראייה.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="col-12 col-md-6 col-lg-4 service-card" data-title="קורא טקסט חכם">
+          <div class="card">
+            <img src="assets/card2.png" alt="קורא טקסט חכם" class="card-img-top">
+            <div class="card-body">
+              <h3 class="h5 card-title">קורא טקסט חכם (הקראה + פישוט)</h3>
+              <p class="card-text">
+                כלי שמקריא טקסט, מדגיש שורות ומפשט ניסוחים.
+                מתאים לדיסלקציה, קושי בהבנת הנקרא או עייפות בקריאה.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="col-12 col-md-6 col-lg-4 service-card" data-title="הכתבה חכמה">
+          <div class="card">
+            <img src="assets/card3.png" alt="הכתבה חכמה לכתיבה" class="card-img-top">
+            <div class="card-body">
+              <h3 class="h5 card-title">הכתבה חכמה וכתיבה אוטומטית</h3>
+              <p class="card-text">
+                מדברים — והכלי כותב. בנוסף: תיקון שגיאות והצעת ניסוחים.
+                עוזר ללומדים עם דיסגרפיה, קושי מוטורי בידיים או קשיי כתיבה.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="col-12 col-md-6 col-lg-4 service-card" data-title="AAC תקשורת תומכת">
+          <div class="card">
+            <!-- לב: כאן זו תמונת jpeg (שונה מ-1-3 שהם png) -->
+            <img src="assets/card4.jpeg" alt="תקשורת תומכת AAC" class="card-img-top">
+            <div class="card-body">
+              <h3 class="h5 card-title">AAC חכם – תקשורת תומכת</h3>
+              <p class="card-text">
+                לוחות סמלים/מילים עם AI שמציע משפטים ומנבא מילים.
+                מאפשר הבעה ברורה לאנשים עם קשיי דיבור ותקשורת.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="col-12 col-md-6 col-lg-4 service-card" data-title="תמלול שיעור">
+          <div class="card">
+            <img src="assets/card5.jpeg" alt="תמלול שיעור בזמן אמת" class="card-img-top">
+            <div class="card-body">
+              <h3 class="h5 card-title">תמלול שיעור בזמן אמת</h3>
+              <p class="card-text">
+                הכלי מתמלל את המורה לטקסט מסודר ויכול גם לסכם.
+                מתאים לקשיי קשב, לקות שמיעה או קושי בהעתקה.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="col-12 col-md-6 col-lg-4 service-card" data-title="סדר יום חכם">
+          <div class="card">
+            <img src="assets/card6.png" alt="עוזר אישי לניהול סדר יום" class="card-img-top">
+            <div class="card-body">
+              <h3 class="h5 card-title">עוזר אישי לניהול סדר יום</h3>
+              <p class="card-text">
+                תזכורות חכמות, חלוקת משימות לצעדים קטנים וטיימרים ללמידה.
+                עוזר במיוחד ל-ADHD, קושי בהתארגנות או עומס קוגניטיבי.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="col-12 col-md-6 col-lg-4 service-card" data-title="מתרגם סימנים">
+          <div class="card">
+            <img src="assets/card7.png" alt="תרגום שפת סימנים" class="card-img-top">
+            <div class="card-body">
+              <h3 class="h5 card-title">תרגום שפת סימנים / כתוביות חכמות</h3>
+              <p class="card-text">
+                כלים שמוסיפים כתוביות אוטומטיות, מתרגמים דיבור לטקסט,
+                ולעיתים גם מסייעים בתרגום לשפת סימנים — תומך בלומדים עם לקות שמיעה.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- הודעה שמוצגת כאשר אין תוצאות חיפוש (JS מדליק/מכבה) -->
+      <div id="noResults">לא נמצאה כרטיסיה תואמת לחיפוש</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================
+     FOOTER (כיתוב תחתון)
+     ========================= -->
+<footer class="py-4 border-top bg-white">
+  <div class="container text-center text-muted">
+    מטלת אמצע קורס תכנות 3 - שנת הלימודים תשפ"ו
+  </div>
+</footer>
+
+<!-- =========================
+     FLOATING CONTACT (כפתור צף + טופס צף)
+     ========================= -->
+<!-- כפתור צף: פותח/סוגר את הטופס הצף -->
+<button id="floatingContactBtn" class="floating-contact-btn btn btn-brand" aria-label="יצירת קשר">יצירת קשר</button>
+
+<!-- טופס יצירת קשר צף (מופיע מעל המסך, נפתח דרך JS) -->
+<div id="floatingContactForm" class="floating-contact-form">
+  <!-- כותרת הטופס + כפתור סגירה -->
+  <div class="contact-header">
+    <span>יצירת קשר</span>
+    <button id="closeContactForm" type="button" aria-label="סגירה">✕</button>
+  </div>
+
+  <!-- novalidate: מבטל ולידציה אוטומטית של הדפדפן כדי לאפשר שליטה דרך JS + Bootstrap -->
+  <form class="contact-form" id="contactForm" novalidate>
+
+    <!-- ===== שדה 1: שם מלא ===== -->
+    <div class="form-group">
+      <label for="contactName">שם מלא <span class="required-asterisk">*</span></label>
+
+      <input type="text" class="form-control" id="contactName" placeholder="שם מלא" required>>
+    </div>
+
+    <!-- ===== שדה 2: אימייל ===== -->
+    <div class="form-group">
+      <label for="contactEmail">אימייל <span class="required-asterisk">*</span></label>
+
+      <!-- type="email" נותן בדיקת אימייל בסיסית -->
+      <input type="email" class="form-control" id="contactEmail" placeholder="אימייל" required>
+
+      <!-- הודעת שגיאה שמוצגת בעזרת Bootstrap כאשר אימייל לא תקין -->
+      <div class="invalid-feedback">אנא הזן כתובת אימייל תקינה</div>
+    </div>
+
+    <!-- ===== שדה 3: הודעה ===== -->
+    <div class="form-group">
+      <label for="contactMessage">איך נוכל לעזור? <span class="required-asterisk">*</span></label>
+
+      <!-- textarea לקלט ארוך -->
+      <textarea class="form-control" id="contactMessage" placeholder="איך נוכל לעזור?" rows="4" required></textarea>
+    </div>
+
+    <!-- Wrapper של כפתור שליחה עם tooltip של Bootstrap -->
+    <!-- data-bs-toggle="tooltip" מאפשר להציג Tooltip כאשר הכפתור disabled -->
+    <div id="submitBtnWrapper" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover">
+      <!-- כפתור שליחה (מושבת בהתחלה, בדרך כלל JS מפעיל כשכל השדות תקינים) -->
+      <button type="submit" id="submitBtn" class="btn btn-primary" disabled>שליחה</button>
+    </div>
+  </form>
+</div>
+
+<!-- =========================
+     ABOUT MODAL (חלון "אודות")
+     ========================= -->
+<div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <!-- כותרת המודאל -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="aboutModalLabel">אודות הפרויקט</h5>
+        <!-- כפתור סגירה של Bootstrap -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="סגירה"></button>
+      </div>
+
+      <!-- תוכן המודאל -->
+      <div class="modal-body">
+        <p class="mb-3">
+          האתר מציג 7 כרטיסיות על שימושים של <strong>בינה מלאכותית</strong> ככלי מסייע
+          לאנשים עם <strong>צרכים מיוחדים</strong> בלמידה ובחיי היום־יום.
+        </p>
+        <p class="mb-0">
+          כולל חיפוש כרטיסיות, עיצוב רספונסיבי וטופס יצירת קשר.
+        </p>
+      </div>
+
+      <!-- תחתית המודאל -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-close-modal" data-bs-dismiss="modal">סגירה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================
+     SCRIPTS (סקריפטים)
+     סדר טעינה חשוב:
+     1) SCORM_API_wrapper.js כדי להתחבר ל-LMS
+     2) Bootstrap bundle כדי שתפריט/מודאל/טולטיפ יעבדו
+     3) main.js כדי להריץ את הלוגיקה של חיפוש/טופס/כפתורים
+     ========================= -->
+<script src="SCORM_API_wrapper.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>
